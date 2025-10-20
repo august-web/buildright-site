@@ -77,30 +77,79 @@ const Home = () => {
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-center bg-fixed"
           style={{ backgroundImage: `url(${heroImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-overlay"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent"></div>
         </div>
-
-        <div className="relative z-10 container mx-auto px-4 lg:px-8 text-center text-primary-foreground">
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 animate-fade-in-up">
-            Building Dreams Into Reality
-          </h1>
-          <p className="text-lg md:text-xl lg:text-2xl mb-8 max-w-3xl mx-auto opacity-95 animate-fade-in">
-            Professional construction and design services for residential, commercial, and industrial projects. Excellence delivered since 1995.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in">
-            <Link to="/quote">
-              <ButtonEnhanced variant="hero" size="xl">
-                Get Free Quote
-              </ButtonEnhanced>
-            </Link>
-            <Link to="/projects">
-              <ButtonEnhanced variant="outline" size="xl" className="bg-primary-foreground/10 backdrop-blur-sm border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary">
-                View Projects
-              </ButtonEnhanced>
-            </Link>
+        
+        {/* Decorative elements */}
+        <div className="absolute inset-0 bg-[url('/src/assets/pattern-grid.svg')] bg-repeat opacity-10"></div>
+        <div className="absolute top-1/2 left-0 w-1/3 h-1/2 bg-accent/20 blur-[150px] -translate-y-1/2"></div>
+        <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-primary/30 blur-[100px]"></div>
+        
+        <div className="relative z-10 container mx-auto px-4 lg:px-8 flex flex-col md:flex-row items-center">
+          <div className="md:w-3/5 text-left text-primary-foreground md:pr-8">
+            <div className="inline-block px-4 py-1 bg-accent/90 text-accent-foreground text-sm font-semibold rounded-full mb-6 backdrop-blur-sm animate-fade-in">
+              PREMIER CONSTRUCTION SERVICES
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 animate-fade-in-up leading-tight">
+              Building <span className="text-accent">Dreams</span> Into <span className="text-accent">Reality</span>
+            </h1>
+            <p className="text-lg md:text-xl mb-8 max-w-2xl opacity-95 animate-fade-in leading-relaxed">
+              Professional construction and design services for residential, commercial, and industrial projects. Excellence delivered since 1995.
+            </p>
+            <div className="flex flex-wrap gap-4 animate-fade-in">
+              <Link to="/quote">
+                <ButtonEnhanced variant="hero" size="xl" className="shadow-glow-accent">
+                  Get Free Quote
+                </ButtonEnhanced>
+              </Link>
+              <Link to="/projects">
+                <ButtonEnhanced variant="outline" size="xl" className="bg-primary-foreground/10 backdrop-blur-sm border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary">
+                  View Projects
+                </ButtonEnhanced>
+              </Link>
+            </div>
+            
+            <div className="flex items-center mt-12 space-x-6 animate-fade-in">
+              <div className="flex -space-x-2">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="w-10 h-10 rounded-full border-2 border-primary-foreground bg-accent/80 flex items-center justify-center text-xs font-bold">
+                    {i}
+                  </div>
+                ))}
+              </div>
+              <div className="text-sm">
+                <div className="font-semibold">Trusted by 1,200+ clients</div>
+                <div className="flex items-center mt-1">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                  ))}
+                  <span className="ml-1 text-primary-foreground/90">5.0 (850+ reviews)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="hidden md:block md:w-2/5 animate-float">
+            <div className="relative">
+              <div className="absolute -top-6 -left-6 w-24 h-24 bg-accent/30 rounded-full blur-xl"></div>
+              <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-primary/40 rounded-full blur-xl"></div>
+              <div className="bg-card/90 backdrop-blur-sm p-6 rounded-xl border border-border shadow-strong">
+                <h3 className="text-xl font-bold mb-4 flex items-center">
+                  <CheckCircle2 className="w-5 h-5 text-accent mr-2" /> Why Choose BuildRight
+                </h3>
+                <ul className="space-y-3">
+                  {["29+ Years Experience", "Award-Winning Designs", "On-Time Completion", "Premium Materials"].map((item, i) => (
+                    <li key={i} className="flex items-start">
+                      <CheckCircle2 className="w-5 h-5 text-accent mr-2 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>

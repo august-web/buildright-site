@@ -140,14 +140,35 @@ const Projects = () => {
 
   return (
     <div className="min-h-screen pt-20">
-      {/* Hero */}
-      <section className="py-16 lg:py-24 bg-gradient-hero text-primary-foreground">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl lg:text-6xl font-bold mb-6">Our Projects</h1>
-            <p className="text-lg lg:text-xl opacity-95">
-              Explore our portfolio of completed projects showcasing quality craftsmanship and innovative design solutions.
+      {/* Hero Section */}
+      <section className="relative py-20 lg:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary-dark opacity-95"></div>
+        <div className="absolute inset-0 bg-[url('/src/assets/pattern-grid.svg')] bg-repeat opacity-10"></div>
+        <div className="absolute top-1/3 left-0 w-1/3 h-1/2 bg-accent/20 blur-[150px] -translate-y-1/2"></div>
+        
+        <div className="container relative z-10 mx-auto px-4 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center text-primary-foreground">
+            <div className="inline-block px-4 py-1 bg-accent/90 text-accent-foreground text-sm font-semibold rounded-full mb-6 backdrop-blur-sm animate-fade-in">
+              OUR PORTFOLIO
+            </div>
+            <h1 className="text-4xl lg:text-6xl font-bold mb-6 animate-fade-in-up">
+              Our <span className="text-accent">Projects</span>
+            </h1>
+            <p className="text-lg lg:text-xl opacity-95 animate-fade-in leading-relaxed">
+              Explore our portfolio of exceptional construction projects, showcasing our commitment to quality, innovation, and client satisfaction.
             </p>
+            
+            <div className="flex justify-center mt-10 space-x-6 animate-fade-in">
+              <button className="px-6 py-2 bg-accent text-accent-foreground font-medium rounded-lg hover:bg-accent-dark transition-colors shadow-glow-accent">
+                All Projects
+              </button>
+              <button className="px-6 py-2 bg-primary-foreground/10 backdrop-blur-sm text-primary-foreground font-medium rounded-lg border border-primary-foreground/20 hover:bg-primary-foreground/20 transition-colors">
+                Residential
+              </button>
+              <button className="px-6 py-2 bg-primary-foreground/10 backdrop-blur-sm text-primary-foreground font-medium rounded-lg border border-primary-foreground/20 hover:bg-primary-foreground/20 transition-colors">
+                Commercial
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -174,33 +195,38 @@ const Projects = () => {
       </section>
 
       {/* Projects Grid */}
-      <section className="py-16 lg:py-24 bg-background">
-        <div className="container mx-auto px-4 lg:px-8">
+      <section className="py-20 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/src/assets/pattern-grid.svg')] bg-repeat opacity-5"></div>
+        <div className="container mx-auto px-4 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProjects.map((project) => (
               <Link
                 key={project.id}
                 to={`/projects/${project.id}`}
-                className="group bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-strong transition-all duration-300 hover:-translate-y-2"
+                className="group bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-strong transition-all duration-300 hover:-translate-y-2 animate-fade-in-up"
+                style={{ animationDelay: `${project.id * 100}ms` }}
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="aspect-[4/3] overflow-hidden relative">
                   <img
                     src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
+                  <div className="absolute top-4 right-4">
+                    <span className="px-3 py-1 bg-accent/90 text-accent-foreground text-xs font-semibold rounded-full backdrop-blur-sm">
+                      {project.category}
+                    </span>
+                  </div>
                 </div>
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="px-3 py-1 bg-accent/10 text-accent text-xs font-semibold rounded-full">
-                      {project.category}
-                    </span>
+                    <span className="text-sm font-medium text-accent">{project.location}</span>
                     <span className="text-sm text-muted-foreground">{project.year}</span>
                   </div>
                   <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-accent transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground mb-3">{project.location} • {project.size}</p>
+                  <p className="text-sm text-muted-foreground mb-3">{project.size}</p>
                   <p className="text-muted-foreground line-clamp-2">{project.description}</p>
                 </div>
               </Link>

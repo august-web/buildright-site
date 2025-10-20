@@ -49,13 +49,37 @@ const About = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero Section */}
-      <section className="py-16 lg:py-24 bg-gradient-hero text-primary-foreground">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl lg:text-6xl font-bold mb-6">About BuildRight</h1>
-            <p className="text-lg lg:text-xl opacity-95">
+      <section className="relative py-20 lg:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary-light opacity-95"></div>
+        <div className="absolute inset-0 bg-[url('/src/assets/pattern-grid.svg')] bg-repeat opacity-10"></div>
+        <div className="absolute top-1/2 right-0 w-1/3 h-1/2 bg-accent/20 blur-[150px] -translate-y-1/2"></div>
+        
+        <div className="container relative z-10 mx-auto px-4 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center text-primary-foreground">
+            <div className="inline-block px-4 py-1 bg-accent/90 text-accent-foreground text-sm font-semibold rounded-full mb-6 backdrop-blur-sm animate-fade-in">
+              ESTABLISHED 1995
+            </div>
+            <h1 className="text-4xl lg:text-6xl font-bold mb-6 animate-fade-in-up">
+              About <span className="text-accent">BuildRight</span>
+            </h1>
+            <p className="text-lg lg:text-xl opacity-95 animate-fade-in leading-relaxed">
               Building excellence since 1995. We are a family-owned construction company dedicated to transforming visions into reality with integrity, innovation, and unmatched craftsmanship.
             </p>
+            
+            <div className="flex justify-center mt-10 space-x-4 animate-fade-in">
+              <div className="flex flex-col items-center p-4 bg-primary-foreground/10 backdrop-blur-sm rounded-lg border border-primary-foreground/20">
+                <span className="text-3xl font-bold">850+</span>
+                <span className="text-sm">Projects</span>
+              </div>
+              <div className="flex flex-col items-center p-4 bg-primary-foreground/10 backdrop-blur-sm rounded-lg border border-primary-foreground/20">
+                <span className="text-3xl font-bold">29</span>
+                <span className="text-sm">Years</span>
+              </div>
+              <div className="flex flex-col items-center p-4 bg-primary-foreground/10 backdrop-blur-sm rounded-lg border border-primary-foreground/20">
+                <span className="text-3xl font-bold">150+</span>
+                <span className="text-sm">Team Members</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -87,17 +111,26 @@ const About = () => {
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="py-16 lg:py-24 bg-muted">
-        <div className="container mx-auto px-4 lg:px-8">
+      {/* Mission & Values */}
+      <section className="py-20 bg-muted relative overflow-hidden">
+        <div className="absolute left-0 bottom-0 w-1/4 h-1/3 bg-accent/10 blur-[100px]"></div>
+        <div className="container mx-auto px-4 lg:px-8 relative z-10">
+          <div className="text-center mb-12">
+            <div className="inline-block px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full mb-4 animate-fade-in">
+              OUR PURPOSE
+            </div>
+            <h2 className="text-3xl lg:text-5xl font-bold mb-4 animate-fade-in-up">Our Mission & Values</h2>
+            <div className="w-24 h-1 bg-accent mx-auto mb-6"></div>
+          </div>
+          
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-card p-8 lg:p-12 rounded-xl shadow-soft">
+            <div className="bg-card p-8 lg:p-12 rounded-xl shadow-soft animate-fade-in-up [animation-delay:200ms]">
               <h3 className="text-2xl lg:text-3xl font-bold text-primary mb-4">Our Mission</h3>
               <p className="text-lg text-foreground">
                 To deliver exceptional construction and design services that exceed client expectations while maintaining the highest standards of safety, quality, and professionalism. We build lasting relationships through honest communication and superior craftsmanship.
               </p>
             </div>
-            <div className="bg-card p-8 lg:p-12 rounded-xl shadow-soft">
+            <div className="bg-card p-8 lg:p-12 rounded-xl shadow-soft animate-fade-in-up [animation-delay:400ms]">
               <h3 className="text-2xl lg:text-3xl font-bold text-primary mb-4">Our Vision</h3>
               <p className="text-lg text-foreground">
                 To be the most trusted and innovative construction company in the region, known for transforming spaces and enriching communities through sustainable building practices and cutting-edge design solutions.
@@ -132,23 +165,34 @@ const About = () => {
       </section>
 
       {/* Team Section */}
-      <section className="py-16 lg:py-24 bg-muted">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-5xl font-bold text-primary mb-4">Meet Our Team</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+      <section className="py-20 bg-muted relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-1/3 h-1/3 bg-primary/10 blur-[120px]"></div>
+        <div className="absolute inset-0 bg-[url('/src/assets/pattern-grid.svg')] bg-repeat opacity-5"></div>
+        
+        <div className="container relative z-10 mx-auto px-4 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="inline-block px-3 py-1 bg-accent/10 text-accent text-sm font-medium rounded-full mb-4 animate-fade-in">
+              OUR EXPERTS
+            </div>
+            <h2 className="text-3xl lg:text-5xl font-bold text-primary mb-4 animate-fade-in-up">Meet Our Team</h2>
+            <div className="w-24 h-1 bg-accent mx-auto mb-6"></div>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in">
               Experienced professionals dedicated to your success
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {team.map((member, index) => (
-              <div key={index} className="bg-card rounded-xl overflow-hidden shadow-soft">
+              <div 
+                key={index} 
+                className="bg-card rounded-xl overflow-hidden shadow-medium border border-primary/5 hover:shadow-strong transition-all duration-300 hover:-translate-y-2 animate-fade-in-up"
+                style={{ animationDelay: `${index * 150}ms` }}
+              >
                 <div className="h-64 bg-gradient-accent"></div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-foreground mb-1">{member.name}</h3>
                   <p className="text-accent font-semibold mb-3">{member.role}</p>
-                  <p className="text-muted-foreground">{member.bio}</p>
+                  <p className="text-muted-foreground line-clamp-3">{member.bio}</p>
                 </div>
               </div>
             ))}
